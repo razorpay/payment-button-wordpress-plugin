@@ -64,7 +64,7 @@ class RZP_Payment_Button_Templates
     **/
     function displayEnabled()
     {
-        $default = get_option('enabled_field');
+        $default = esc_attr(get_option('enabled_field'));
 
         $enable = <<<EOT
 <input type="checkbox" name="enabled_field" id="enable" value="{$default}" checked/>
@@ -79,7 +79,7 @@ EOT;
     **/
     function displayTitle()
     {
-        $default = get_option('title_field', "Credit Card/Debit Card/NetBanking");
+        $default = esc_attr(get_option('title_field', "Credit Card/Debit Card/NetBanking"));
 
         $title = <<<EOT
 <input type="text" name="title_field" id="title" size="35" value="{$default}" /><br>
@@ -94,7 +94,7 @@ EOT;
     **/
     function displayDescription()
     {
-        $default = get_option('description_field', "Pay securely by Credit or Debit card or internet banking through Razorpay");
+        $default = esc_attr(get_option('description_field', "Pay securely by Credit or Debit card or internet banking through Razorpay"));
 
         $description = <<<EOT
 <input type="text" name="description_field" id="description" size="35" value="{$default}" /><br>
@@ -109,7 +109,7 @@ EOT;
     **/
     function displayKeyID()
     {
-        $default = get_option('key_id_field');
+        $default = esc_attr(get_option('key_id_field'));
 
         $keyID = <<<EOT
 <input type="text" name="key_id_field" id="key_id" size="35" value="{$default}" /><br>
@@ -124,7 +124,7 @@ EOT;
     **/
     function displayKeySecret()
     {
-        $default = get_option('key_secret_field');
+        $default = esc_attr(get_option('key_secret_field'));
 
         $keySecret = <<<EOT
 <input type="text" name="key_secret_field" id="key_secret" size="35" value="{$default}" /><br>
@@ -139,7 +139,7 @@ EOT;
     **/
     function displayPaymentAction()
     {
-        $default = get_option('payment_action_field');
+        $default = esc_attr(get_option('payment_action_field'));
 
         $selected_capture = ($default === 'capture') ? 'selected' : '' ;
         $selected_authorize = ($default === 'authorize') ? 'selected' : '' ;
