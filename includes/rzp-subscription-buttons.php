@@ -69,7 +69,7 @@ class RZP_Subscription_Buttons extends WP_List_Table
             case 'total_sales':
             case 'created_at':
             case 'status':
-                return $item[ $column_name ];
+                return esc_html($item[ $column_name ]);
             default:
                 return print_r($item, true) ; //Show the whole array for troubleshooting purposes
         }
@@ -145,7 +145,7 @@ class RZP_Subscription_Buttons extends WP_List_Table
             'view'      => sprintf('<a href="%s">View</a>', esc_url($view_url)),
         );
 
-        return sprintf('%1$s %2$s', $item['title'], $this->row_actions($actions, $always_visible = true));
+        return sprintf('%1$s %2$s', esc_html($item['title']), $this->row_actions($actions, $always_visible = true));
     }
 
     /**

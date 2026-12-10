@@ -37,7 +37,16 @@ class RZP_View_Button_Templates
             $previous_page_url = admin_url('admin.php?page=rzp_subscription_button&paged='.$pagenum);
         }
        
-        $button_detail = $this->fetch_button_detail(sanitize_text_field($_REQUEST['btn']));
+        $btn_id = sanitize_text_field($_REQUEST['btn']);
+
+        // Payment page IDs are alphanumeric with an underscore (e.g. pl_XXXXXXXX).
+        // Reject anything else so the ID cannot traverse to a different API path.
+        if (!preg_match('/^[A-Za-z0-9_]+$/', $btn_id))
+        {
+            wp_die("Invalid button ID");
+        }
+
+        $button_detail = $this->fetch_button_detail($btn_id);
         
         echo '<div class="wrap">
             <div class="content-header">
@@ -169,7 +178,7 @@ echo $modal;
 
                 $content = '<div class="button-items-detail">
                             <div class="row">
-                                <div class="col-sm-3">'.$payment_item['item']['name'].'</div>
+                                <div class="col-sm-3">'.esc_html($payment_item['item']['name']).'</div>
                                 <div class="col-sm-3">Plan Amount</div>
                                 <div class="col-sm-3">Billing Frequency</div>
                                 <div class="col-sm-3">Billing Cycles</div>
@@ -178,14 +187,14 @@ echo $modal;
                                 <div class="col-sm-3"></div>
                                 <div class="col-sm-3"><span class="rzp-currency">₹ </span>'.(int) round($payment_item['item']['amount'] / 100).'</div>
                                 <div class="col-sm-3">Every '.$interval.' '.$period.'</div>
-                                <div class="col-sm-3">'.$payment_item['product_config']['subscription_details']['total_count'].'</div>                            </div>
+                                <div class="col-sm-3">'.esc_html($payment_item['product_config']['subscription_details']['total_count']).'</div>                            </div>
                             </div>';
             }
             else
             {
                 $content = '<div class="button-items-detail">
                             <div class="row">
-                                <div class="col-sm-3">' . $payment_item['item']['name'] . '</div>
+                                <div class="col-sm-3">' . esc_html($payment_item['item']['name']) . '</div>
                                 <div class="col-sm-3">Revenue</div>
                                 <div class="col-sm-3">Price</div>
                                 <div class="col-sm-3">Unit Sold</div>
@@ -194,7 +203,7 @@ echo $modal;
                                 <div class="col-sm-3"></div>
                                 <div class="col-sm-3"><span class="rzp-currency">₹ </span>' . (int)round($payment_item['total_amount_paid'] / 100) . '</div>
                                 <div class="col-sm-3"><span class="rzp-currency">₹ </span>' . (int)round($payment_item['item']['amount'] / 100) . '</div>
-                                <div class="col-sm-3">' . $payment_item['quantity_sold'] . '</div>
+                                <div class="col-sm-3">' . esc_html($payment_item['quantity_sold']) . '</div>
                             </div>
                         </div>';
             }

@@ -120,8 +120,16 @@ if (!class_exists('RZP_Payment_Button_Loader'))
         /**
          * Initialize razorpay custom block.js and initialize buttons from api
         **/
-        public function load_razorpay_block() 
+        public function load_razorpay_block()
         {
+            // Only expose the merchant's payment-button catalog to administrators.
+            // The block editor is available to lower roles (authors, editors), who
+            // must not be able to fetch or see the button list.
+            if (!current_user_can('administrator'))
+            {
+                return;
+            }
+
             // Register the script
             wp_register_script('rzp_payment_button', plugin_dir_url(__FILE__) . 'public/js/blocks.js', array(
                     'wp-blocks',
