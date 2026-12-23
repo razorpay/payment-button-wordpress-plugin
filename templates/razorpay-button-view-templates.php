@@ -117,6 +117,7 @@ class RZP_View_Button_Templates
                 <input type="hidden" name="btn_id" value="' . esc_attr($button_detail['id']) . '">
                 <input type="hidden" name="paged" value="'. esc_attr($pagenum) .'">
                 <input type="hidden" name="action" value="rzp_btn_action">
+                ' . wp_nonce_field('rzp_btn_action_' . $button_detail['id'], 'rzp_btn_nonce', true, false) . '
             </div>
         </div>
     </div>
