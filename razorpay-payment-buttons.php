@@ -290,6 +290,13 @@ $RZP_Payment_Button_Loader = new RZP_Payment_Button_Loader();
 
 function razorpay_payment_button_action()
 {
+    // Checked here as well as in process() so an unauthorized caller is
+    // rejected before the API client is built from the stored keys.
+    if (!current_user_can('administrator'))
+    {
+        wp_die('You are not allowed to perform this action.', 403);
+    }
+
     $btn_action = new RZP_Button_Action();
     
     $btn_action->process();
